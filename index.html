@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKS ExamForge AI — UKS Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            urdu: ['"Noto Nastaliq Urdu"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .urdu-text { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.25; }
+    .tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; font-weight: 700; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="openModule('home')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold flex items-center justify-center shadow-sm">
+          UKS
+        </div>
+        <div>
+          <span class="font-extrabold text-base sm:text-lg text-slate-900">UKS ExamForge <span class="text-blue-600">AI</span></span>
+          <span class="block text-[10px] uppercase tracking-wider text-slate-500 font-semibold">UKS Academy • Complete Single-File App</span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-600">
+        <button onclick="openModule('home')" id="mbtn-home" class="py-2 tab-active">Home</button>
+        <button onclick="openModule('generator')" id="mbtn-generator" class="py-2 hover:text-blue-600">AI Generator</button>
+        <button onclick="openModule('paper')" id="mbtn-paper" class="py-2 hover:text-blue-600">Paper Builder</button>
+        <button onclick="openModule('exam')" id="mbtn-exam" class="py-2 hover:text-blue-600">Live Exam & Integrity</button>
+        <button onclick="openModule('evaluator')" id="mbtn-evaluator" class="py-2 hover:text-blue-600">AI Grader</button>
+        <button onclick="openModule('pricing')" id="mbtn-pricing" class="py-2 hover:text-blue-600">Pricing & Billing</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <select onchange="setLayoutDir(this.value)" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-semibold">
+          <option value="ltr">LTR (EN)</option>
+          <option value="rtl">RTL (اردو)</option>
+        </select>
+        <select id="roleSelector" onchange="setUserRole(this.value)" class="text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-slate-50 font-semibold">
+          <option value="Teacher">Teacher</option>
+          <option value="Student">Student</option>
+          <option value="Institution Admin">Inst. Admin</option>
+          <option value="Super Admin">Super Admin</option>
+        </select>
+        <button onclick="openModule('generator')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm">
+          TRY FREE DEMO
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE QUICK TABS -->
+  <div class="lg:hidden bg-white border-b border-slate-200 px-3 py-2 flex gap-2 overflow-x-auto text-xs font-semibold no-print">
+    <button onclick="openModule('home')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">Home</button>
+    <button onclick="openModule('generator')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">AI Generator</button>
+    <button onclick="openModule('paper')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">Paper Builder</button>
+    <button onclick="openModule('exam')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">Live Exam</button>
+    <button onclick="openModule('evaluator')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">AI Grader</button>
+    <button onclick="openModule('pricing')" class="px-3 py-1 rounded-lg bg-slate-100 shrink-0">Pricing</button>
+  </div>
+
+  <!-- 1. HOME OVERVIEW -->
+  <section id="mod-home" class="app-module max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-sm grid lg:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100">
+          Create Smarter Exams. Assess Fairly. Prevent Cheating.
+        </span>
+        <h1 id="heroHeading" class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+          UKS ExamForge AI — Complete Examination & Assessment Suite
+        </h1>
+        <p id="heroDesc" class="text-sm text-slate-600 leading-relaxed">
+          Generate SLO-aligned or study-note questions, build print-ready papers with answer keys, run timed online tests with integrity risk telemetry, evaluate subjective responses with teacher override, and manage institutional plans.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="openModule('generator')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-3 rounded-xl shadow">
+            GENERATE YOUR FIRST PAPER
+          </button>
+          <button onclick="openModule('exam')" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-5 py-3 rounded-xl">
+            START LIVE DEMO EXAM
+          </button>
+          <button onclick="openModule('pricing')" class="bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-bold px-5 py-3 rounded-xl">
+            SUBSCRIPTION PLANS
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Question Bank Items</div>
+          <div id="statQCount" class="text-2xl font-extrabold text-slate-900 mt-1">5</div>
+          <div class="text-emerald-600 font-semibold mt-1">LocalStorage Active</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Current Role</div>
+          <div id="statRole" class="text-lg font-extrabold text-blue-600 mt-1">Teacher</div>
+          <div class="text-slate-500 mt-1">Multi-Role Workspace</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Integrity Flags</div>
+          <div id="statFlags" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+          <div class="text-slate-500 mt-1">Tab & Copy Telemetry</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-slate-500">Payment Queue</div>
+          <div id="statPayCount" class="text-2xl font-extrabold text-indigo-600 mt-1">1</div>
+          <div class="text-slate-500 mt-1">Verification Records</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. AI QUESTION GENERATOR & QUESTION BANK -->
+  <section id="mod-generator" class="app-module hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">AI Question Generation Engine</h2>
+          <p class="text-xs text-slate-500">Generate questions by Curriculum/SLO or strictly from user-supplied notes.</p>
+        </div>
+        <div class="flex bg-slate-100 p-1 rounded-lg text-xs font-bold">
+          <button onclick="switchGenMode('curriculum')" id="genTabCurr" class="px-3 py-1.5 rounded-md bg-white text-blue-600 shadow-sm">Curriculum / SLO</button>
+          <button onclick="switchGenMode('content')" id="genTabCont" class="px-3 py-1.5 rounded-md text-slate-600">Study Notes</button>
+        </div>
+      </div>
+
+      <div id="panelCurriculum" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Curriculum / Board</label>
+          <select id="fBoard" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option>Punjab PECTAA / PCTB</option>
+            <option>Pakistan SNC (National)</option>
+            <option>Cambridge O/A Level Style</option>
+            <option>University / Higher Ed</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Class / Grade</label>
+          <input type="text" id="fGrade" value="Grade 10" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Subject</label>
+          <select id="fSubject" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option>Biology</option>
+            <option>Physics</option>
+            <option>Computer Science</option>
+            <option>Urdu</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Topic / Chapter</label>
+          <input type="text" id="fTopic" value="Photosynthesis & Respiration" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+      </div>
+
+      <div id="panelContent" class="hidden space-y-2 text-xs">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <label class="font-semibold text-slate-700">Paste Study Notes or Upload .TXT/.MD File</label>
+          <input type="file" accept=".txt,.md" onchange="loadNoteFile(event)" class="text-xs">
+        </div>
+        <textarea id="fNotes" rows="3" class="w-full border border-slate-300 rounded-lg p-3">Osmosis is the movement of water molecules across a semi-permeable membrane from lower solute concentration to higher solute concentration.</textarea>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs pt-2 border-t border-slate-100">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Question Type</label>
+          <select id="fType" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option value="MCQ">Multiple Choice (MCQ)</option>
+            <option value="True/False">True / False</option>
+            <option value="Fill in the Blanks">Fill in the Blanks</option>
+            <option value="Short Question">Short Question</option>
+            <option value="Long Question">Long Question</option>
+            <option value="Numerical">Numerical Problem</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Difficulty</label>
+          <select id="fDiff" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option>Easy</option>
+            <option selected>Medium</option>
+            <option>Hard</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Bloom's Level</label>
+          <select id="fBloom" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option>Remembering</option>
+            <option>Understanding</option>
+            <option selected>Applying</option>
+            <option>Analyzing</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Quantity</label>
+          <select id="fCount" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+            <option value="1">1 Question</option>
+            <option value="3" selected>3 Questions</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button onclick="createQuestions()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg shadow">
+            Generate & Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <h3 class="font-bold text-slate-900 text-sm">Question Bank (<span id="bankCountSpan">0</span>)</h3>
+        <div class="flex gap-2 text-xs">
+          <select id="bankFilterSel" onchange="renderBankItems()" class="border border-slate-300 rounded-lg px-2.5 py-1.5">
+            <option value="ALL">All Subjects</option>
+            <option value="Biology">Biology</option>
+            <option value="Physics">Physics</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Urdu">Urdu</option>
+            <option value="Study Notes">Study Notes</option>
+          </select>
+          <button onclick="restoreSampleQuestions()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">Reset Samples</button>
+        </div>
+      </div>
+      <div id="bankItemsList" class="space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- 3. INTELLIGENT PAPER BUILDER -->
+  <section id="mod-paper" class="app-module hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm no-print space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">Examination Paper & Answer Key Designer</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Institution Name</label>
+          <input type="text" id="cfgInst" value="UKS Academy & Model School" oninput="renderPaperSheet()" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Exam Title</label>
+          <input type="text" id="cfgTitle" value="Term Assessment Examination" oninput="renderPaperSheet()" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Class & Subject</label>
+          <input type="text" id="cfgSub" value="Grade 10 — Science & Computing" oninput="renderPaperSheet()" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Time & Negative Marking</label>
+          <div class="flex gap-2">
+            <input type="text" id="cfgTime" value="60 Mins" oninput="renderPaperSheet()" class="w-1/2 border border-slate-300 rounded-lg px-2 py-2">
+            <select id="cfgNeg" onchange="renderPaperSheet()" class="w-1/2 border border-slate-300 rounded-lg px-2 py-2">
+              <option value="No Neg. Mark">No Neg. Mark</option>
+              <option value="-0.25 / MCQ">-0.25 / MCQ</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-slate-100 text-xs">
+        <label class="inline-flex items-center gap-2 font-semibold">
+          <input type="checkbox" id="cfgKey" checked onchange="renderPaperSheet()" class="rounded text-blue-600">
+          <span>Include Separate Answer Key & SLO Marking Scheme</span>
+        </label>
+        <div class="flex gap-2">
+          <button onclick="shuffleQuestions(); renderPaperSheet();" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 font-semibold">Shuffle Order</button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold shadow">Print / Save PDF</button>
+        </div>
+      </div>
+    </div>
+    <div id="paperPreviewBox" class="bg-white rounded-2xl border border-slate-300 p-8 shadow-sm"></div>
+  </section>
+
+  <!-- 4. ONLINE EXAM & ANTI-CHEATING MONITOR -->
+  <section id="mod-exam" class="app-module hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div id="examSetupBox" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm max-w-3xl mx-auto space-y-5">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Timed CBT & Integrity Telemetry</span>
+          <h2 class="text-xl font-bold text-slate-900">Online Examination Runner</h2>
+        </div>
+        <span class="text-xs bg-slate-100 px-3 py-1 rounded-full font-bold">5:00 Mins</span>
+      </div>
+      <p class="text-xs text-slate-600 bg-blue-50 border border-blue-100 rounded-xl p-3">
+        Monitors tab switches, window focus changes, and clipboard copy attempts as risk indicators for instructor review (without claiming 100% prevention).
+      </p>
+      <div class="grid sm:grid-cols-2 gap-4 text-xs">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Student Name</label>
+          <input type="text" id="stName" value="Bilal Ahmad" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Roll Number</label>
+          <input type="text" id="stRoll" value="ROLL-108" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+      </div>
+      <button onclick="startExamSession()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow">
+        Start Timed Examination
+      </button>
+    </div>
+
+    <div id="examLiveBox" class="hidden grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+          <strong id="liveStudentTitle" class="text-sm text-slate-900"></strong>
+          <div id="liveCountdown" class="font-mono font-bold text-sm px-3 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">05:00</div>
+        </div>
+        <div id="liveQuestionsList" class="space-y-4"></div>
+        <button onclick="finishExamSession()" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm">
+          Submit Examination
+        </button>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-3 h-fit text-xs">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+          <span class="font-bold text-blue-400 uppercase">Integrity Monitor</span>
+          <span id="riskLevelBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Low Risk</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <span class="text-slate-400 block text-[11px]">Tab Shifts</span>
+            <strong id="cntTabs" class="text-lg">0</strong>
+          </div>
+          <div class="bg-slate-800 p-3 rounded-lg">
+            <span class="text-slate-400 block text-[11px]">Copy Blocks</span>
+            <strong id="cntCopies" class="text-lg">0</strong>
+          </div>
+        </div>
+        <div id="telemetryEventsLog" class="bg-slate-950 border border-slate-800 rounded-lg p-3 font-mono text-[11px] max-h-48 overflow-y-auto space-y-1">
+          <div>[Ready] Exam telemetry active.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="examReportBox" class="hidden bg-white rounded-2xl border border-slate-200 p-6 shadow-sm max-w-2xl mx-auto space-y-3 text-xs"></div>
+  </section>
+
+  <!-- 5. AI SUBJECTIVE ANSWER EVALUATOR -->
+  <section id="mod-evaluator" class="app-module hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm grid lg:grid-cols-2 gap-6 text-xs">
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold text-slate-900">AI-Assisted Subjective Answer Evaluator</h2>
+        <p class="text-slate-500">Evaluates short/long answers against marking rubric concepts with required teacher review/override.</p>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Question (Max 5 Marks)</label>
+          <input type="text" id="rubQ" value="Why is transpiration important for plants?" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Marking Scheme Keywords (comma separated)</label>
+          <input type="text" id="rubKeys" value="cooling effect, water transport, mineral absorption, xylem pull" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Student Response</label>
+          <textarea id="rubAns" rows="4" class="w-full border border-slate-300 rounded-lg p-3">Transpiration provides a cooling effect on leaves and assists water transport upward through xylem pull.</textarea>
+        </div>
+        <button onclick="evaluateSubjective()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-lg">
+          Evaluate Response
+        </button>
+      </div>
+      <div id="rubOutput" class="bg-slate-50 rounded-xl border border-slate-200 p-5 space-y-3">
+        <div class="text-slate-500">Click "Evaluate Response" to inspect matched/missing rubric concepts and teacher score override.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING, UBL BANK TRANSFER & ADMIN QUEUE -->
+  <section id="mod-pricing" class="app-module hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div class="flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Subscription Plans & Bank Transfer Verification</h2>
+        <p class="text-xs text-slate-500">Switch USD / PKR pricing and submit bank transfer receipts for admin approval.</p>
+      </div>
+      <div class="flex gap-2 text-xs font-bold">
+        <button onclick="currency='USD'; renderPlans();" id="currUsdBtn" class="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white">USD ($)</button>
+        <button onclick="currency='PKR'; renderPlans();" id="currPkrBtn" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700">PKR (₨)</button>
+      </div>
+    </div>
+
+    <div id="plansContainer" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+    <div class="grid lg:grid-cols-2 gap-6 text-xs">
+      <form onsubmit="submitBankProof(event)" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm">Bank Transfer Details (Checkout Verification)</h3>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-950 space-y-1">
+          <div><strong>Bank:</strong> United Bank Limited (UBL)</div>
+          <div><strong>Account Title:</strong> Kazim Ali</div>
+          <div><strong>IBAN:</strong> <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300">PK86UNIL0109000321244811</code></div>
+        </div>
+        <input type="text" id="bInst" required value="UKS Model Academy" placeholder="Institution Name" class="w-full border border-slate-300 rounded-lg px-3 py-2">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="bPlan" class="border border-slate-300 rounded-lg px-3 py-2">
+            <option>STARTER ($9/mo)</option>
+            <option selected>PROFESSIONAL ($19/mo)</option>
+            <option>INSTITUTION ($39/mo)</option>
+            <option>ENTERPRISE ($79/mo)</option>
+          </select>
+          <input type="text" id="bTxId" required placeholder="Transaction ID (e.g. UBL-39021)" class="border border-slate-300 rounded-lg px-3 py-2">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg">Submit Payment Request</button>
+      </form>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <h3 class="font-bold text-slate-900 text-sm">Admin Verification Queue</h3>
+        <div id="paymentsListBox" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    const DB_KEY = 'uks_examforge_complete_single_v2';
+
+    const seedQuestions = [
+      { id: 1, subject: 'Biology', board: 'Punjab PECTAA / PCTB', grade: 'Grade 10', topic: 'Photosynthesis', type: 'MCQ', difficulty: 'Easy', bloom: 'Remembering', marks: 1, slo: 'SLO-B10.1', question: 'Which green pigment absorbs light energy in plants?', options: ['Chlorophyll', 'Hemoglobin', 'Melanin', 'Carotene'], answer: 'Chlorophyll' },
+      { id: 2, subject: 'Physics', board: 'Pakistan SNC (National)', grade: 'Grade 9', topic: 'Dynamics', type: 'MCQ', difficulty: 'Medium', bloom: 'Applying', marks: 1, slo: 'SLO-P9.3', question: 'What is the SI unit of force?', options: ['Newton', 'Joule', 'Watt', 'Ohm'], answer: 'Newton' },
+      { id: 3, subject: 'Computer Science', board: 'Cambridge O/A Level Style', grade: 'Grade 10', topic: 'Binary & Logic', type: 'MCQ', difficulty: 'Medium', bloom: 'Understanding', marks: 1, slo: 'SLO-CS10.1', question: 'How many bits equal one byte?', options: ['8 bits', '4 bits', '16 bits', '64 bits'], answer: '8 bits' },
+      { id: 4, subject: 'Urdu', board: 'Punjab PECTAA / PCTB', grade: 'Grade 10', topic: 'قواعد (اسمِ معرفہ)', type: 'MCQ', difficulty: 'Easy', bloom: 'Remembering', marks: 1, slo: 'SLO-U10.2', question: 'وہ اسم جو کسی خاص شخص، جگہ یا چیز کے لیے بولا جائے کیا کہلاتا ہے؟', options: ['اسمِ معرفہ', 'اسمِ نکرہ', 'اسمِ ظرف', 'اسمِ صوت'], answer: 'اسمِ معرفہ' },
+      { id: 5, subject: 'Biology', board: 'Punjab PECTAA / PCTB', grade: 'Grade 10', topic: 'Homeostasis', type: 'Short Question', difficulty: 'Medium', bloom: 'Analyzing', marks: 3, slo: 'SLO-B10.4', question: 'Define homeostasis and give one example.', options: [], answer: 'Regulation of internal environment, such as blood glucose or body temperature control.' }
+    ];
+
+    const seedPayments = [
+      { id: 1, inst: 'Al-Fajr Coaching Academy', plan: 'INSTITUTION ($39/mo)', txId: 'UBL-664102', status: 'Pending' }
+    ];
+
+    let store = loadStore();
+    let genMode = 'curriculum';
+    let currency = 'USD';
+    let activeExam = false;
+    let countdownTimer = null;
+    let secondsLeft = 300;
+    let tabSwitches = 0;
+    let copyBlocks = 0;
+    let answersMap = {};
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return { role: 'Teacher', questions: [...seedQuestions], payments: [...seedPayments] };
+    }
+
+    function saveStore() {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(store)); } catch (_) {}
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById('statQCount').textContent = store.questions.length;
+      document.getElementById('statRole').textContent = store.role;
+      document.getElementById('statFlags').textContent = tabSwitches + copyBlocks;
+      document.getElementById('statPayCount').textContent = store.payments.length;
+    }
+
+    function openModule(modName) {
+      document.querySelectorAll('.app-module').forEach(el => el.classList.add('hidden'));
+      document.getElementById('mod-' + modName).classList.remove('hidden');
+      document.querySelectorAll('header nav button').forEach(btn => btn.classList.remove('tab-active'));
+      const activeBtn = document.getElementById('mbtn-' + modName);
+      if (activeBtn) activeBtn.classList.add('tab-active');
+
+      if (modName === 'generator') renderBankItems();
+      if (modName === 'paper') renderPaperSheet();
+      if (modName === 'pricing') { renderPlans(); renderPaymentsList(); }
+      updateStats();
+    }
+
+    function setLayoutDir(dir) {
+      document.documentElement.dir = dir;
+      const h1 = document.getElementById('heroHeading');
+      const p = document.getElementById('heroDesc');
+      if (dir === 'rtl') {
+        h1.classList.add('urdu-text');
+        p.classList.add('urdu-text');
+        h1.textContent = 'یو کے ایس ایگزام فورج اے آئی — مکمل امتحانی و تعلیمی نظام';
+        p.textContent = 'نصاب، ایس ایل اوز یا فراہم کردہ نوٹس سے سوالات بنائیں، پرچے تیار کریں، آن لائن امتحان لیں اور نتائج کا جائزہ لیں۔';
+      } else {
+        h1.classList.remove('urdu-text');
+        p.classList.remove('urdu-text');
+        h1.textContent = 'UKS ExamForge AI — Complete Examination & Assessment Suite';
+        p.textContent = 'Generate SLO-aligned or study-note questions, build print-ready papers with answer keys, run timed online tests with integrity risk telemetry, evaluate subjective responses with teacher override, and manage institutional plans.';
+      }
+    }
+
+    function setUserRole(role) {
+      store.role = role;
+      saveStore();
+      if (!document.getElementById('mod-pricing').classList.contains('hidden')) renderPaymentsList();
+    }
+
+    // --- GENERATOR ---
+    function switchGenMode(mode) {
+      genMode = mode;
+      document.getElementById('panelCurriculum').classList.toggle('hidden', mode !== 'curriculum');
+      document.getElementById('panelContent').classList.toggle('hidden', mode !== 'content');
+      document.getElementById('genTabCurr').className = mode === 'curriculum' ? 'px-3 py-1.5 rounded-md bg-white text-blue-600 shadow-sm' : 'px-3 py-1.5 rounded-md text-slate-600';
+      document.getElementById('genTabCont').className = mode === 'content' ? 'px-3 py-1.5 rounded-md bg-white text-blue-600 shadow-sm' : 'px-3 py-1.5 rounded-md text-slate-600';
+    }
+
+    function loadNoteFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => { document.getElementById('fNotes').value = ev.target.result; };
+      reader.readAsText(file);
+    }
+
+    function createQuestions() {
+      const count = parseInt(document.getElementById('fCount').value, 10) || 1;
+      const type = document.getElementById('fType').value;
+      const difficulty = document.getElementById('fDiff').value;
+      const bloom = document.getElementById('fBloom').value;
+
+      for (let i = 0; i < count; i++) {
+        const id = Date.now() + i;
+        if (genMode === 'content') {
+          const text = document.getElementById('fNotes').value.trim();
+          const sent = text.split(/[.!?]/).map(s => s.trim()).filter(s => s.length > 10)[0] || 'Osmosis moves water across a membrane.';
+          const words = sent.split(/\s+/).filter(w => w.length > 4);
+          const keyWord = (words[i % words.length] || 'membrane').replace(/[^a-zA-Z0-9]/g, '');
+
+          store.questions.unshift({
+            id,
+            subject: 'Study Notes',
+            board: 'Supplied Material',
+            grade: 'Custom',
+            topic: 'Uploaded Notes',
+            type,
+            difficulty,
+            bloom,
+            marks: type === 'MCQ' || type === 'True/False' ? 1 : 3,
+            slo: 'SOURCE-VERIFIED',
+            question: type === 'MCQ'
+              ? `From supplied notes: "${sent.replace(keyWord, '_____')}" — choose the best match:`
+              : `Based strictly on your study notes, explain "${keyWord}".`,
+            options: type === 'MCQ' ? [keyWord, 'Option B', 'Option C', 'Option D'] : [],
+            answer: keyWord
+          });
+        } else {
+          const board = document.getElementById('fBoard').value;
+          const grade = document.getElementById('fGrade').value;
+          const subject = document.getElementById('fSubject').value;
+          const topic = document.getElementById('fTopic').value || 'Core Topic';
+
+          store.questions.unshift({
+            id,
+            subject,
+            board,
+            grade,
+            topic,
+            type,
+            difficulty,
+            bloom,
+            marks: type === 'MCQ' || type === 'True/False' ? 1 : (type === 'Long Question' ? 5 : 3),
+            slo: `SLO-${subject.slice(0,3).toUpperCase()}-${(i % 5) + 1}`,
+            question: `[${board} • ${grade}] ${type} (${bloom}): Analyze key concept #${i + 1} of ${topic}.`,
+            options: type === 'MCQ' ? ['Core Concept', 'Secondary Case', 'Unrelated Factor', 'None'] : [],
+            answer: 'Core Concept'
+          });
+        }
+      }
+
+      saveStore();
+      renderBankItems();
+    }
+
+    function renderBankItems() {
+      const filter = document.getElementById('bankFilterSel').value;
+      const items = store.questions.filter(q => filter === 'ALL' || q.subject === filter);
+      document.getElementById('bankCountSpan').textContent = items.length;
+
+      document.getElementById('bankItemsList').innerHTML = items.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 text-xs space-y-1.5">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">${q.subject}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">${q.type} • ${q.marks}m</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${q.bloom}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800">${q.difficulty}</span>
+            </div>
+            <button onclick="deleteBankItem(${q.id})" class="text-rose-600 hover:underline font-bold">Delete</button>
+          </div>
+          <div class="font-semibold text-sm text-slate-900 ${q.subject === 'Urdu' ? 'urdu-text text-right' : ''}">${q.question}</div>
+          ${q.options && q.options.length ? `<div class="grid sm:grid-cols-2 gap-1.5 pt-1">${q.options.map((o, i) => `<div class="bg-white border border-slate-200 rounded px-2.5 py-1"><strong>${String.fromCharCode(65+i)}.</strong> ${o}</div>`).join('')}</div>` : ''}
+          <div class="text-emerald-700 font-semibold pt-1">Answer: ${q.answer} <span class="text-slate-400 font-normal">(${q.slo})</span></div>
+        </div>
+      `).join('');
+    }
+
+    function deleteBankItem(id) {
+      store.questions = store.questions.filter(q => q.id !== id);
+      saveStore();
+      renderBankItems();
+    }
+
+    function restoreSampleQuestions() {
+      store.questions = [...seedQuestions];
+      saveStore();
+      renderBankItems();
+    }
+
+    function shuffleQuestions() {
+      store.questions.sort(() => Math.random() - 0.5);
+      saveStore();
+    }
+
+    // --- PAPER BUILDER ---
+    function renderPaperSheet() {
+      const inst = document.getElementById('cfgInst').value;
+      const title = document.getElementById('cfgTitle').value;
+      const sub = document.getElementById('cfgSub').value;
+      const time = document.getElementById('cfgTime').value;
+      const neg = document.getElementById('cfgNeg').value;
+      const includeKey = document.getElementById('cfgKey').checked;
+      const totalMarks = store.questions.reduce((s, q) => s + (q.marks || 1), 0);
+
+      document.getElementById('paperPreviewBox').innerHTML = `
+        <div class="text-center border-b-2 border-slate-900 pb-4 mb-6">
+          <h1 class="text-2xl font-extrabold uppercase text-slate-900">${inst}</h1>
+          <div class="text-sm font-bold text-slate-700 mt-1">${title} — ${sub}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-left mt-4 pt-3 border-t border-slate-300">
+            <div><strong>Name:</strong> _______________</div>
+            <div><strong>Roll No:</strong> _____________</div>
+            <div><strong>Time:</strong> ${time}</div>
+            <div><strong>Marks:</strong> ${totalMarks} (${neg})</div>
+          </div>
+        </div>
+        <div class="space-y-4 text-xs">
+          ${store.questions.map((q, idx) => `
+            <div>
+              <div class="font-bold text-slate-900 ${q.subject === 'Urdu' ? 'urdu-text text-right' : ''}">Q${idx+1}. ${q.question} <span class="text-slate-500 font-normal">[${q.marks}m]</span></div>
+              ${q.options && q.options.length ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-4 mt-1">${q.options.map((o, i) => `<div>(${String.fromCharCode(97+i)}) ${o}</div>`).join('')}</div>` : `<div class="border-b border-dashed border-slate-300 h-6 mt-2"></div>`}
+            </div>
+          `).join('')}
+        </div>
+        ${includeKey ? `
+          <div class="mt-8 pt-4 border-t-2 border-dashed border-slate-400 text-xs">
+            <div class="font-bold text-blue-700 uppercase mb-2">Answer Key & SLO Reference</div>
+            <div class="grid sm:grid-cols-2 gap-1.5 bg-slate-50 p-3 rounded-lg border border-slate-200">
+              ${store.questions.map((q, i) => `<div><strong>Q${i+1}:</strong> ${q.answer} <span class="text-slate-400">[${q.slo}]</span></div>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // --- LIVE EXAM & INTEGRITY ---
+    function startExamSession() {
+      activeExam = true;
+      tabSwitches = 0;
+      copyBlocks = 0;
+      answersMap = {};
+      secondsLeft = 300;
+
+      document.getElementById('examSetupBox').classList.add('hidden');
+      document.getElementById('examReportBox').classList.add('hidden');
+      document.getElementById('examLiveBox').classList.remove('hidden');
+      document.getElementById('liveStudentTitle').textContent = `${document.getElementById('stName').value} (${document.getElementById('stRoll').value})`;
+
+      const list = store.questions.slice(0, 5);
+      document.getElementById('liveQuestionsList').innerHTML = list.map((q, i) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 text-xs space-y-2">
+          <div class="font-bold text-slate-900">Q${i+1} (${q.marks}m): <span class="${q.subject === 'Urdu' ? 'urdu-text' : ''}">${q.question}</span></div>
+          ${q.options && q.options.length ? `
+            <div class="space-y-1.5">
+              ${q.options.map(opt => `
+                <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 cursor-pointer">
+                  <input type="radio" name="lq_${q.id}" onchange="answersMap[${q.id}] = '${opt.replace(/'/g, "\\'")}'">
+                  <span>${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          ` : `
+            <textarea rows="2" oninput="answersMap[${q.id}] = this.value" placeholder="Write answer..." class="w-full border border-slate-300 rounded-lg p-2 bg-white"></textarea>
+          `}
+        </div>
+      `).join('');
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        secondsLeft--;
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        document.getElementById('liveCountdown').textContent = `${m}:${s}`;
+        if (secondsLeft <= 0) finishExamSession();
+      }, 1000);
+    }
+
+    function recordTelemetry(msg) {
+      if (!activeExam) return;
+      const box = document.getElementById('telemetryEventsLog');
+      const div = document.createElement('div');
+      div.className = 'text-amber-400';
+      div.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+      box.prepend(div);
+
+      const flags = tabSwitches + copyBlocks;
+      document.getElementById('cntTabs').textContent = tabSwitches;
+      document.getElementById('cntCopies').textContent = copyBlocks;
+      const badge = document.getElementById('riskLevelBadge');
+      if (flags === 0) { badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold'; badge.textContent = 'Low Risk'; }
+      else { badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold'; badge.textContent = `Flags: ${flags}`; }
+      updateStats();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && activeExam) { tabSwitches++; recordTelemetry('Tab switch / window focus loss detected.'); }
+    });
+
+    document.addEventListener('copy', e => {
+      if (activeExam) { e.preventDefault(); copyBlocks++; recordTelemetry('Clipboard copy blocked.'); }
+    });
+
+    function finishExamSession() {
+      activeExam = false;
+      clearInterval(countdownTimer);
+      const list = store.questions.slice(0, 5);
+      let obtained = 0, totalMcq = 0;
+      list.forEach(q => {
+        if (q.options && q.options.length) {
+          totalMcq += q.marks || 1;
+          if (answersMap[q.id] === q.answer) obtained += q.marks || 1;
+        }
+      });
+
+      document.getElementById('examLiveBox').classList.add('hidden');
+      const box = document.getElementById('examReportBox');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <h3 class="text-lg font-bold text-slate-900">Examination Result Summary</h3>
+        <p><strong>Candidate:</strong> ${document.getElementById('stName').value} (${document.getElementById('stRoll').value})</p>
+        <p><strong>Auto-Scored Objective Marks:</strong> ${obtained} / ${totalMcq}</p>
+        <p><strong>Integrity Flags:</strong> ${tabSwitches + copyBlocks} (Tab shifts: ${tabSwitches}, Copy blocks: ${copyBlocks})</p>
+        <button onclick="document.getElementById('examReportBox').classList.add('hidden'); document.getElementById('examSetupBox').classList.remove('hidden');" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-bold">Take Again</button>
+      `;
+    }
+
+    // --- SUBJECTIVE EVALUATOR ---
+    function evaluateSubjective() {
+      const keys = document.getElementById('rubKeys').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      const ans = document.getElementById('rubAns').value.toLowerCase();
+      const matched = keys.filter(k => ans.includes(k));
+      const missing = keys.filter(k => !ans.includes(k));
+      const suggested = Math.min(5, Math.round((matched.length / Math.max(1, keys.length)) * 5 * 2) / 2);
+
+      document.getElementById('rubOutput').innerHTML = `
+        <div class="font-bold text-slate-900 text-sm">AI Suggested Score: ${suggested} / 5</div>
+        <div><strong class="text-emerald-700">Matched Concepts:</strong> ${matched.join(', ') || 'None'}</div>
+        <div><strong class="text-amber-700">Missing Concepts:</strong> ${missing.join(', ') || 'None'}</div>
+        <div class="pt-3 border-t border-slate-200 flex items-center gap-2">
+          <label class="font-bold">Teacher Final Score:</label>
+          <input type="number" step="0.5" min="0" max="5" value="${suggested}" class="w-20 border border-slate-300 rounded px-2 py-1 bg-white font-bold">
+          <button onclick="alert('Teacher score recorded for review.')" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">Approve</button>
+        </div>
+      `;
+    }
+
+    // --- PRICING & BANK VERIFICATION ---
+    const planTiers = [
+      { name: 'STARTER', usd: 9, pkr: 2500, desc: 'Individual teachers' },
+      { name: 'PROFESSIONAL', usd: 19, pkr: 5200, desc: 'SLO & notes generator' },
+      { name: 'INSTITUTION', usd: 39, pkr: 10800, desc: 'Schools & academies' },
+      { name: 'ENTERPRISE', usd: 79, pkr: 22000, desc: 'Colleges & universities' }
+    ];
+
+    function renderPlans() {
+      document.getElementById('currUsdBtn').className = currency === 'USD' ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white' : 'px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700';
+      document.getElementById('currPkrBtn').className = currency === 'PKR' ? 'px-3.5 py-1.5 rounded-lg bg-blue-600 text-white' : 'px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700';
+
+      document.getElementById('plansContainer').innerHTML = planTiers.map(t => {
+        const priceStr = currency === 'USD' ? `$${t.usd}` : `₨ ${t.pkr.toLocaleString()}`;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between text-xs">
+            <div>
+              <div class="font-extrabold text-blue-600">${t.name}</div>
+              <div class="text-2xl font-extrabold text-slate-900 my-2">${priceStr}<span class="text-xs font-normal text-slate-500">/mo</span></div>
+              <p class="text-slate-500 mb-4">${t.desc}</p>
+            </div>
+            <button onclick="document.getElementById('bPlan').value='${t.name} (${priceStr}/mo)'" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold">Select Plan</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitBankProof(e) {
+      e.preventDefault();
+      store.payments.unshift({
+        id: Date.now(),
+        inst: document.getElementById('bInst').value,
+        plan: document.getElementById('bPlan').value,
+        txId: document.getElementById('bTxId').value,
+        status: 'Pending'
+      });
+      document.getElementById('bTxId').value = '';
+      saveStore();
+      renderPaymentsList();
+    }
+
+    function approveBankPayment(id) {
+      const row = store.payments.find(p => p.id === id);
+      if (row) row.status = 'Approved';
+      saveStore();
+      renderPaymentsList();
+    }
+
+    function renderPaymentsList() {
+      document.getElementById('paymentsListBox').innerHTML = store.payments.map(p => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex justify-between items-center gap-2">
+          <div>
+            <strong class="text-slate-900">${p.inst}</strong> — ${p.plan}
+            <div class="text-slate-500">TxID: <code>${p.txId}</code> • Status: <strong>${p.status}</strong></div>
+          </div>
+          ${p.status === 'Pending' ? `<button onclick="approveBankPayment(${p.id})" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">Approve</button>` : `<span class="text-emerald-700 font-bold">✓ Approved</span>`}
+        </div>
+      `).join('');
+    }
+
+    updateStats();
+  </script>
+</body>
+</html>
